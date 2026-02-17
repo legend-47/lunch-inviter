@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunch Pe Chaloge Bahar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            padding: 50px;
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 2em;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #yes:hover {
+            background-color: #45a049;
+        }
+        #no {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+        #no:hover {
+            background-color: #da190b;
+        }
+        #message {
+            display: none;
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lunch Pe Chaloge Bahar?</h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+    <div id="message"></div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const message = document.getElementById('message');
+
+        // Function to move the No button randomly
+        function moveNoButton() {
+            const maxX = window.innerWidth - noButton.offsetWidth - 20;
+            const maxY = window.innerHeight - noButton.offsetHeight - 20;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            noButton.style.position = 'absolute';
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // Move the button on hover or click attempt
+        noButton.addEventListener('mouseover', moveNoButton);
+        noButton.addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent actual click
+            moveNoButton();
+        });
+
+        // Handle Yes button click
+        yesButton.addEventListener('click', function() {
+            message.textContent = "I'll pick you up. See you soon..";
+            message.style.display = 'block';
+            // Hide buttons after Yes is clicked
+            yesButton.style.display = 'none';
+            noButton.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
